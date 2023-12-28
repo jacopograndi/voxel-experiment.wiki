@@ -7,7 +7,7 @@ Main structs used to store Universe information (no lighting considered). Just l
         - E -> positive x
         - W -> negative x
         - down -> negative y
-        - up -> positive u
+        - up -> positive y
     - Blocks cannot use these coordinates as they are only placed "inside the 1m grid" 
 - **Block coordinates** 
     - Minecraft-like absolute integer block coordinates
