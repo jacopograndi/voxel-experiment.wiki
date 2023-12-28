@@ -92,7 +92,7 @@ A struct wrapping a single `u8` for containing up to 8 flags. It has three metho
 Which flag?
 **Each of the above method take a u8-intoable generic intended for enum, detailing the index of the flag to consider.**
 
-So far, only `Block` and `Chunk` contain a `FlagBank`, called `properties` in both cases. The inteded way of using these are:
+So far, only `Block` and `Chunk` contain a `FlagBank`, called `properties` in both cases. `BlockFlag` and `ChunkFlag` are the respective enums detailing the flag positions inside each `properties: FlagBank`. The inteded way of using these are:
 - `block_instance.properties.set(BlockFlag::SOLID)`
 - `chunk_instance.properties.unset(ChunkFlag::DIRTY)`
 - `chunk_instance.properties.check(ChunkFlag::DIRTY)`
