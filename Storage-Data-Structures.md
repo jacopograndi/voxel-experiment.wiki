@@ -2,12 +2,12 @@ Main structs used to store Universe information (no lighting considered). Just l
 - **Entity coordinates**
     - Minecraft-like absolute fractional entity (player) coordinates (granularity TBD)
     - Orientation is cartesian-plane like:
-        - N -> positive y
-        - S -> negative y
+        - N -> negative z
+        - S -> positive z
         - E -> positive x
         - W -> negative x
-        - Bottom -> negative z
-        - Top -> positive z
+        - down -> negative y
+        - up -> positive u
     - Blocks cannot use these coordinates as they are only placed "inside the 1m grid" 
 - **Block coordinates** 
     - Minecraft-like absolute integer block coordinates
