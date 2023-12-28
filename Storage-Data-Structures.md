@@ -56,7 +56,7 @@ Buffer is handled externally as if it were a Map from position vector to block, 
 In order to modify the block buffer, `get_w_ref` is used to acquire a writable reference. (INELEGANT)
 
 ### Flags
-`ChunkFlag` enum is defined for defining the meaning of each flag in the `FlagBank`:
+`ChunkFlag` enum is defined for describing the position and meaning of each flag in the `properties: FlagBank`:
 - `ChunkFlags::Dirty` -> For flagging the chunk among the ones to be re-rendered (because blocks in them changed)
 
 # Block
@@ -73,6 +73,11 @@ A struct containing a private `_id: u8` and a public `properties: FlagBank`.
 `is` is used to check if a block has `id` corresponding to a certain `BlockType`
 
 `set_id` MUST BE REMOVED OR CHANGED TO SOMETHING LIKE SET_DEFAULT(BLOCKTYPE)
+
+### Flags
+`BlockFlag` enum is defined for describing the position and meaning of each flag in the `properties: FlagBank`:
+- `BlockFlag::Collidable` -> For collision detection
+- `BlockFlag::Opaque` -> For light calculations
 
 # Helper Structures
 ## BLOCK_INFO
