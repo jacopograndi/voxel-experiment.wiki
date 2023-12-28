@@ -40,7 +40,7 @@ A Map pairing Position Vector to Chunk. The position vector is IVec3, a three di
 Mincraft "Chunk". The difference is that our chunks are cubic.
 
 ### Description
-A (`CHUNK_SIDE`x`CHUNK_SIDE`x`CHUNK_SIDE`) cube of Block, where currently `CHUNK_SIDE=32`. Contains a rw-thread-safe linearized buffer of (32x32x32) blocks and a "properties" `FlagBank`.
+A (`CHUNK_SIDE`x`CHUNK_SIDE`x`CHUNK_SIDE`) cube of Block, where currently `CHUNK_SIDE=32`. Contains a rw-thread-safe linearized buffer of (32x32x32) blocks and a `dirty: bool`.
 
 ### Constructors
 `empty` for an empty chunk (filled with default blocks, that is air)
@@ -54,10 +54,6 @@ Buffer is handled externally as if it were a Map from position vector to block, 
 `read_block` and `set_block` to respectively get a copy of a block in a given abstracted block-in-chunk position or set it to another block. 
 
 In order to modify the block buffer, `get_w_ref` is used to acquire a writable reference. (INELEGANT)
-
-### Flags
-`ChunkFlag` enum is defined for describing the position and meaning of each flag in the `properties: FlagBank`:
-- `ChunkFlags::Dirty` -> For flagging the chunk among the ones to be re-rendered (because blocks in them changed)
 
 # Block
 ### Equivalent to
@@ -92,10 +88,7 @@ A struct wrapping a single `u8` for containing up to 8 flags. It has three metho
 Which flag?
 **Each of the above method take a u8-intoable generic intended for enum, detailing the index of the flag to consider.**
 
-So far, only `Block` and `Chunk` contain a `FlagBank`, called `properties` in both cases. `BlockFlag` and `ChunkFlag` are the respective enums detailing the flag positions inside each `properties: FlagBank`. The inteded way of using these are:
-- `block_instance.properties.set(BlockFlag::SOLID)`
-- `chunk_instance.properties.unset(ChunkFlag::DIRTY)`
-- `chunk_instance.properties.check(ChunkFlag::DIRTY)`
+So far, only `Block` contains a `FlagBank`, called `properties`. `BlockFlag` is the enum detailing the flag positions inside `properties: FlagBank`. The inteded way of using these are:
+- `block_instance.properties.set/unset/check(BlockFlag::SOLID)`
 
-FIND A SAFER WAY TO ONLY INPUT THE CORRECT FLAG TO THE CORRECT INSTANCE SINCE AS OF NOW `chunk.properties.set(BlockFlag::SOLID)` would be possible, setting obviously the wrong flag.
 
