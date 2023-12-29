@@ -44,40 +44,32 @@ A (`CHUNK_SIDE`x`CHUNK_SIDE`x`CHUNK_SIDE`) cube of Block, where currently `CHUNK
 
 ### Constructors
 `empty` for an empty chunk (filled with default blocks, that is air)
-`filled`for a chunk full of default solid block (stone)
-
-TO REDUCE TO A PARAMETRIC ONE (filled(BlockId)) OR ONE THAT RECEIVES BUFFER (for external generator)
+`filled` for a chunk full of a given default solid block
 
 ### Behaviour
 Buffer is handled externally as if it were a Map from position vector to block, but in reality conversion to/from the linearized buffer index is handled with `_xyz2idx` and `_idx2xyz`, while `clone_blocks` copies the buffer.
 
 `read_block` and `set_block` to respectively get a copy of a block in a given abstracted block-in-chunk position or set it to another block. 
 
-In order to modify the block buffer, `get_w_ref` is used to acquire a writable reference. (INELEGANT)
+In order to read the block buffer, `get_ref` is used to acquire a readable reference, `get_mut` is used to acquire a writable reference. (INELEGANT)
 
 # Block
 ### Equivalent to
 Minecraft "Block".
 
 ### Description
-A struct containing a private `_id: u8` and a public `properties: FlagBank`.
+A struct containing a BlockId `id: u8` and a public `properties: FlagBank`.
 
 ### Constructor
-`new` with input a `BlockType`, an enum containing all legal named id values CONSIDER CHANGING THIS TO A SIMPLE LIST OF NAMES FROM BLOCKINFO, it returns an instance of `Block` with all default info for that `BlockType` as read from `BLOCK_INFO`.
+A block is constructed from a `BlockInfo`, which contains the `BlockId`, the flag bank and other properties of the block (such as texture_path, name, light level)
 
 ### Behaviour
 `is` is used to check if a block has `id` corresponding to a certain `BlockType`
-
-`set_id` MUST BE REMOVED OR CHANGED TO SOMETHING LIKE SET_DEFAULT(BLOCKTYPE)
 
 ### Flags
 `BlockFlag` enum is defined for describing the position and meaning of each flag in the `properties: FlagBank`:
 - `BlockFlag::Collidable` -> For collision detection
 - `BlockFlag::Opaque` -> For light calculations
-
-# Helper Structures
-## BLOCK_INFO
-A static variable created at startup from reading a RON file, which contains all the default information (id, flags...) for a `BlockType`.
 
 ## FlagBank
 A struct wrapping a single `u8` for containing up to 8 flags. It has three methods
